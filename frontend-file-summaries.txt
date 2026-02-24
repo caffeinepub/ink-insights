@@ -1,0 +1,23 @@
+{
+  "frontend/src/lib/genreUtils.ts": "Utility function that maps Genre enum values to human-readable labels.",
+  "frontend/src/components/SearchBar.tsx": "Reusable search input component with clear button, styled with the pinkish theme.",
+  "frontend/src/components/GenreChip.tsx": "Reusable clickable genre chip/tag component with active/inactive states for filtering.",
+  "frontend/src/components/TagInput.tsx": "Tag input component allowing users to add/remove multiple string tags via Enter or comma key.",
+  "frontend/src/components/MediaUploadSection.tsx": "Media upload section for cover image, images, videos, and background music; fully rewritten to use `RichMedia` and `ExternalBlob.fromBytes()` with proper `__kind__` type discriminators (`image`/`video`/`music`) instead of the non-existent `Variant_music_video_image` enum.",
+  "frontend/src/components/ProfileSetupModal.tsx": "First-time user profile setup modal collecting display name and bio; fixed `UserProfile` object to use `avatarUrls: []` array instead of the non-existent `avatarUrl` string field, and added all required fields.",
+  "frontend/src/components/Lightbox.tsx": "Full-screen image lightbox overlay with keyboard navigation, prev/next controls, and image counter.",
+  "frontend/src/components/VideoPlayer.tsx": "Full-screen video player overlay with native controls and keyboard escape support.",
+  "frontend/src/components/MusicPlayer.tsx": "Inline audio player with play/pause, seek, mute, and time display; improved to handle src changes by reloading the audio element, added current time display, and made `play()` async-safe with error handling.",
+  "frontend/src/components/SaveQuoteModal.tsx": "Modal dialog for saving a literary quote with text, book title, and author fields.",
+  "frontend/src/components/ConfirmDeleteDialog.tsx": "Reusable confirmation dialog for destructive delete actions with loading state support.",
+  "frontend/src/components/PostCard.tsx": "Post card component displaying thumbnail, type badge, genre, title, rating, excerpt, and media counts; removed non-existent `Variant_music_video_image` import and replaced all media type checks with `m.type.__kind__` discriminator, and replaced `safeObjectUrl` with `ExternalBlob.getDirectURL()`.",
+  "frontend/src/pages/PostDetailPage.tsx": "Full post detail page; fixed media type discrimination to use `m.type.__kind__` instead of the non-existent `Variant_music_video_image` enum, and uses `ExternalBlob.getDirectURL()` for audio and video playback URLs.",
+  "frontend/src/pages/EditPostPage.tsx": "Edit post form pre-filled with existing post data; updated to use `RichMedia[]` and `ExternalBlob | null` types, fixing the type mismatch that prevented saves from working.",
+  "frontend/src/index.css": "Global styles defining the pinkish OKLCH color system, custom fonts, component utility classes, and Quill editor overrides. All opacity-modified color tokens (e.g. `/70`) inside `@layer components` are replaced with direct `oklch(var(--token) / alpha)` CSS to avoid Tailwind `@apply` limitations.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for all backend operations; fixed `useCreatePost` and `useUpdatePost` to use correct `RichMedia[]` and `ExternalBlob | null` types matching the backend interface, and fixed `useUpdateUserProfile` to pass `avatarUrls` array.",
+  "frontend/src/pages/CreateReviewPage.tsx": "Book review creation form; updated to use `RichMedia[]` and `ExternalBlob | null` types for media and cover image state, matching the corrected mutation signatures.",
+  "frontend/src/pages/CreateJournalPage.tsx": "Journal entry creation form; updated to use `RichMedia[]` and `ExternalBlob | null` types for media and cover image state, matching the corrected mutation signatures.",
+  "frontend/src/components/PostFeed.tsx": "Post feed with real-time client-side search, tab, and genre filtering; fixed tab filter to use `PostType` enum values, added HTML-stripping for body text search, and improved empty state with a clear-filters button.",
+  "frontend/src/components/NavigationBar.tsx": "Sticky navigation header with logo, desktop/mobile nav links, and user avatar dropdown; fixed to use `avatarUrls[0]` instead of the non-existent `avatarUrl` property.",
+  "frontend/src/pages/ProfilePage.tsx": "User profile page with editable display name, bio, avatar, and a grid of the user's own posts; fixed all `avatarUrl` references to use `avatarUrls[0]` and updated the save profile call to pass the full `UserProfile` shape with `avatarUrls` array."
+}

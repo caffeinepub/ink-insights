@@ -1,0 +1,89 @@
+{
+  "kind": "build_request",
+  "title": "Fix audio/video playback, post save/update, and search bar functionality",
+  "projectName": "Ink & Insights",
+  "priority": "high",
+  "requirements": [
+    {
+      "id": "REQ-11",
+      "text": "Fix audio and video upload and playback in post creation and detail views. Ensure that background music tracks and video attachments uploaded via MediaUploadSection are correctly stored as binary data in the backend, retrieved, and played back through MusicPlayer and VideoPlayer components on the PostDetailPage. Playback controls (play/pause, seek, mute) must function correctly for both audio and video content.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "Unable to support audio and video"
+        ]
+      },
+      "acceptanceCriteria": [
+        "User can upload an audio file (MP3/OGG/WAV) as a background music track when creating or editing a review or journal post",
+        "User can upload one or more video files when creating or editing a post",
+        "Uploaded audio plays back correctly via MusicPlayer on the PostDetailPage with working play/pause, seek, and mute controls",
+        "Uploaded video plays back correctly via VideoPlayer overlay on the PostDetailPage",
+        "Audio and video data is correctly persisted in the backend and retrieved without corruption",
+        "No console errors related to audio/video MIME types or data URL encoding"
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "text": "Fix the save and update functionality for review and journal posts. Ensure that creating a new post via CreateReviewPage or CreateJournalPage correctly calls the backend createPost mutation and persists all fields (title, author, genre, rating, body, media). Ensure that editing an existing post via EditPostPage correctly calls the updatePost mutation and persists all changes. After a successful save or update, the user must be redirected to the post detail view and the feed must reflect the updated content.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "Unable to save update on posted content"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Submitting the CreateReviewPage form creates a new post and the post appears in the main feed",
+        "Submitting the CreateJournalPage form creates a new journal entry and the post appears in the main feed",
+        "Submitting the EditPostPage form updates the existing post with all changed fields",
+        "User is redirected to the post detail page after a successful create or update",
+        "A success toast notification is shown after saving or updating",
+        "An error toast is shown if the save/update fails, without losing form data",
+        "The React Query cache is invalidated so the feed and detail view reflect the latest content immediately"
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "text": "Fix the search bar in the main feed (PostFeed component) so that typing in the SearchBar component filters visible posts in real time across post title, author name, and body text. The search must be case-insensitive and work in combination with the active genre filter chips and tab filters (All / Reviews / Journals).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "No working search bar"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Typing a query into the search bar immediately filters the displayed post cards without a page reload",
+        "Search matches against post title, author name, and body text (case-insensitive)",
+        "Search results update in real time as the user types each character",
+        "Clearing the search input (via the X button or backspace) restores the full filtered list",
+        "Search filter combines correctly with the active genre chip filter (both filters apply simultaneously)",
+        "Search filter combines correctly with the active tab filter (All / Reviews / Journals)",
+        "A 'No results found' empty state is shown when the search query yields no matches"
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not modify files under frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useActor.ts, frontend/src/main.tsx, or frontend/src/components/ui",
+    "All Motoko logic must remain in the single backend/main.mo actor file",
+    "Preserve the existing pink/rose/cream visual theme and all currently working features"
+  ],
+  "nonGoals": [
+    "Adding new post fields or post types beyond what already exists",
+    "Changing the authentication mechanism",
+    "Redesigning the UI layout or visual theme",
+    "Adding real-time collaborative features or WebSockets",
+    "Implementing external media hosting or CDN integration"
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

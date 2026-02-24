@@ -1,0 +1,60 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-24T15:24:40.448Z",
+  "summary": "The diff addresses all three requirements. REQ-11 (audio/video playback) is handled via MediaUploadSection rewrite using ExternalBlob, MusicPlayer improvements, and PostDetailPage using getDirectURL(). REQ-12 (save/update) is addressed in CreateReviewPage, CreateJournalPage, EditPostPage, and useQueries with correct types and navigation. REQ-13 (search bar) is implemented in PostFeed with real-time filtering. One minor gap: search does not match against author name despite the requirement specifying title, author name, and body text.",
+  "missing_requirements": [
+    {
+      "id": "REQ-13",
+      "requirement": "Search must match against post title, author name, and body text (case-insensitive)",
+      "reason": "The PostFeed filtered logic only checks titleMatch (post.title) and bodyMatch (post.richText). There is no match against author name. The AC explicitly states 'Search matches against post title, author name, and body text'.",
+      "evidence": [
+        "frontend/src/components/PostFeed.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "A full data migration module (migration.mo) with expanded UserProfile fields (followers, following, avatarUrls array, createdAt, updatedAt), expanded PostCommon fields (lastUpdated, isPublished, isDeleted), a mediaStore map, and a RichMedia type with ExternalBlob storage",
+      "reason": "The build request did not ask for a migration system, schema versioning, or expanded data model fields like followers/following/isPublished/isDeleted/lastUpdated. These are beyond the scope of fixing audio/video playback, save/update, and search bar functionality.",
+      "evidence": [
+        "backend/migration.mo",
+        "backend/main.mo"
+      ]
+    },
+    {
+      "description": "Authorization and access control mixins (MixinAuthorization, AccessControl) included in the backend actor",
+      "reason": "The build request did not request adding or changing authorization mechanisms. The constraint explicitly states not to change the authentication mechanism.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "description": "Blob storage mixin (MixinStorage) and ExternalBlob abstraction layer for media storage",
+      "reason": "The build request asked to fix media playback by correctly storing binary data, but did not request introducing an external blob storage abstraction layer or storage mixin pattern.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/components/MediaUploadSection.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.72,
+  "changed_files": [
+    "backend/main.mo",
+    "backend/migration.mo",
+    "frontend-file-summaries.txt",
+    "frontend/src/components/MediaUploadSection.tsx",
+    "frontend/src/components/MusicPlayer.tsx",
+    "frontend/src/components/NavigationBar.tsx",
+    "frontend/src/components/PostCard.tsx",
+    "frontend/src/components/PostFeed.tsx",
+    "frontend/src/components/ProfileSetupModal.tsx",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/pages/CreateJournalPage.tsx",
+    "frontend/src/pages/CreateReviewPage.tsx",
+    "frontend/src/pages/EditPostPage.tsx",
+    "frontend/src/pages/PostDetailPage.tsx",
+    "frontend/src/pages/ProfilePage.tsx",
+    "project_state.json"
+  ]
+}

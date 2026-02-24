@@ -1,0 +1,77 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-fix-audio-and-video-upload-and-playback-in-post-creation-and-detail-views-ensure-that-background-music-tracks-and-video-attachments-uploaded-via-mediauploadsection-are-correctly-stored-as-binary-data-in-the-backend-retrieved-and-played-back-through-musicplayer-and-videoplayer-components-on-the-postdetailpage-playback-controls-play-pause-seek-mute-must-function-correctly-for-both-audio-and-video-content",
+      "featureTitle": "Fix audio and video upload and playback in post creation and detail views. Ensure that background music tracks and video attachments uploaded via MediaUploadSection are correctly stored as binary data in the backend, retrieved, and played back through MusicPlayer and VideoPlayer components on the PostDetailPage. Playback controls (play/pause, seek, mute) must function correctly for both audio and video content.",
+      "files": [
+        "frontend/src/components/MediaUploadSection.tsx",
+        "frontend/src/components/MusicPlayer.tsx",
+        "frontend/src/hooks/useQueries.ts",
+        "frontend/src/pages/CreateJournalPage.tsx",
+        "frontend/src/pages/CreateReviewPage.tsx",
+        "frontend/src/pages/EditPostPage.tsx",
+        "frontend/src/pages/PostDetailPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-11"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-fix-the-save-and-update-functionality-for-review-and-journal-posts-ensure-that-creating-a-new-post-via-createreviewpage-or-createjournalpage-correctly-calls-the-backend-createpost-mutation-and-persists-all-fields-title-author-genre-rating-body-media-ensure-that-editing-an-existing-post-via-editpostpage-correctly-calls-the-updatepost-mutation-and-persists-all-changes-after-a-successful-save-or-update-the-user-must-be-redirected-to-the-post-detail-view-and-the-feed-must-reflect-the-updated-content",
+      "featureTitle": "Fix the save and update functionality for review and journal posts. Ensure that creating a new post via CreateReviewPage or CreateJournalPage correctly calls the backend createPost mutation and persists all fields (title, author, genre, rating, body, media). Ensure that editing an existing post via EditPostPage correctly calls the updatePost mutation and persists all changes. After a successful save or update, the user must be redirected to the post detail view and the feed must reflect the updated content.",
+      "files": [
+        "frontend/src/components/PostFeed.tsx",
+        "frontend/src/hooks/useQueries.ts",
+        "frontend/src/pages/CreateJournalPage.tsx",
+        "frontend/src/pages/CreateReviewPage.tsx",
+        "frontend/src/pages/EditPostPage.tsx",
+        "frontend/src/pages/PostDetailPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-12"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-fix-the-search-bar-in-the-main-feed-postfeed-component-so-that-typing-in-the-searchbar-component-filters-visible-posts-in-real-time-across-post-title-author-name-and-body-text-the-search-must-be-case-insensitive-and-work-in-combination-with-the-active-genre-filter-chips-and-tab-filters-all-reviews-journals",
+      "featureTitle": "Fix the search bar in the main feed (PostFeed component) so that typing in the SearchBar component filters visible posts in real time across post title, author name, and body text. The search must be case-insensitive and work in combination with the active genre filter chips and tab filters (All / Reviews / Journals).",
+      "files": [
+        "frontend/src/components/PostFeed.tsx",
+        "frontend/src/hooks/useQueries.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-13"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

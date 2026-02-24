@@ -1,0 +1,194 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 5,
+  "summary": "Ink & Insights is an aesthetic pinkish book review and journal web app. Users can post book reviews (book name, author, rating 1-5 stars) and journals (start/end date, author, theme, main characters, reader's POV). Posts support unlimited text with rich formatting and multiple colors. Media support includes multiple images, videos, and background music. Features include genres filter, search bar, favorite quotes section, clickable posts/images/videos for full-view, editable/deletable content, and a user profile with bio, welcome message, and changeable profile picture. Authentication is via Google login.",
+  "architectural_notes": [
+    "Google OAuth for authentication",
+    "Rich text editor (e.g., Quill or TipTap) for formatted posts with multiple colors",
+    "Media uploads (images, videos, audio) stored via cloud storage (e.g., Firebase Storage or Cloudinary)"
+  ],
+  "known_issues": [
+    "Audio and video playback/upload not working",
+    "Save/update on posted content not functioning",
+    "Search bar not working"
+  ],
+  "isFixRequest": true,
+  "existing_features": [
+    {
+      "id": "feature-apply-a-cohesive-aesthetic-pinkish-visual-theme-across-the-entire-app-soft-rose-and-blush-pink-palette-with-warm-cream-accents-elegant-serif-script-typography-for-headings-and-clean-sans-serif-for-body-text-delicate-floral-or-paper-texture-decorative-motifs-smooth-hover-transitions-and-consistent-card-based-layout-the-theme-must-feel-literary-cozy-and-feminine-without-sacrificing-readability",
+      "title": "Apply a cohesive aesthetic pinkish visual theme across the entire app: soft rose and blush pink palette with warm cream accents, elegant serif/script typography for headings and clean sans-serif for body text, delicate floral or paper-texture decorative motifs, smooth hover transitions, and consistent card-based layout. The theme must feel literary, cozy, and feminine without sacrificing readability.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-internet-identity-authentication-icp-s-native-auth-as-the-login-mechanism-show-a-branded-welcome-screen-with-the-ink-insights-logo-and-a-sign-in-button-after-login-display-a-personalized-welcome-message-using-the-user-s-display-name-on-the-home-dashboard-page",
+      "title": "Implement Internet Identity authentication (ICP's native auth) as the login mechanism. Show a branded welcome screen with the 'Ink & Insights' logo and a sign-in button. After login, display a personalized welcome message using the user's display name on the home/dashboard page.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-an-editable-user-profile-page-containing-a-changeable-profile-picture-upload-or-url-display-name-and-a-bio-text-field-the-profile-must-be-accessible-via-a-clickable-avatar-icon-in-the-navigation-bar-all-profile-fields-must-be-inline-editable-and-saved-to-the-backend",
+      "title": "Create an editable user profile page containing: a changeable profile picture (upload or URL), display name, and a bio text field. The profile must be accessible via a clickable avatar/icon in the navigation bar. All profile fields must be inline-editable and saved to the backend.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-book-review-post-type-with-the-following-required-fields-book-name-author-name-genre-selectable-from-predefined-list-star-rating-1-5-rendered-as-interactive-star-icons-and-a-rich-text-body-supporting-unlimited-word-count-multiple-text-colors-bold-italic-underline-heading-formatting-and-decorative-text-styles-each-review-post-can-have-multiple-attached-images-videos-and-one-background-music-track",
+      "title": "Implement a Book Review post type with the following required fields: Book Name, Author Name, Genre (selectable from predefined list), Star Rating (1–5, rendered as interactive star icons), and a rich-text body supporting unlimited word count, multiple text colors, bold/italic/underline/heading formatting, and decorative text styles. Each review post can have multiple attached images, videos, and one background music track.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-journal-post-type-with-structured-subsections-per-post-start-date-ending-date-author-theme-of-story-main-characters-comma-separated-or-tag-input-and-reader-s-point-of-view-free-form-rich-text-the-journal-body-must-also-support-the-same-rich-text-formatting-multiple-colors-unlimited-word-count-multiple-images-videos-and-one-background-music-track-as-the-review-post-type",
+      "title": "Implement a Journal post type with structured subsections per post: Start Date, Ending Date, Author, Theme of Story, Main Characters (comma-separated or tag input), and Reader's Point of View (free-form rich text). The journal body must also support the same rich text formatting, multiple colors, unlimited word count, multiple images, videos, and one background music track as the review post type.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-main-feed-home-page-displaying-all-published-review-and-journal-posts-as-cards-each-card-must-show-the-post-title-author-type-review-journal-star-rating-for-reviews-genre-tag-a-thumbnail-of-the-first-attached-image-or-a-default-cover-and-a-short-excerpt-clicking-anywhere-on-the-card-must-open-the-full-post-in-a-dedicated-detail-view-single-page-or-modal-attached-images-and-videos-must-also-be-individually-clickable-to-open-in-a-full-screen-lightbox-player",
+      "title": "Build a main feed/home page displaying all published review and journal posts as cards. Each card must show the post title, author, type (Review/Journal), star rating (for reviews), genre tag, a thumbnail of the first attached image or a default cover, and a short excerpt. Clicking anywhere on the card must open the full post in a dedicated detail view (single page or modal). Attached images and videos must also be individually clickable to open in a full-screen lightbox/player.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-genre-filter-panel-and-a-search-bar-to-the-main-feed-the-genre-filter-should-display-predefined-genre-tags-e-g-fantasy-romance-mystery-sci-fi-non-fiction-horror-historical-etc-as-clickable-chips-that-filter-visible-posts-the-search-bar-must-search-across-book-post-title-author-name-and-body-text-in-real-time",
+      "title": "Add a genre filter panel and a search bar to the main feed. The genre filter should display predefined genre tags (e.g., Fantasy, Romance, Mystery, Sci-Fi, Non-Fiction, Horror, Historical, etc.) as clickable chips that filter visible posts. The search bar must search across book/post title, author name, and body text in real time.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-favourite-quotes-section-where-users-can-save-and-manage-their-favorite-literary-quotes-each-quote-entry-has-the-quote-text-the-book-source-title-and-the-author-quotes-must-be-addable-from-within-a-post-detail-view-via-a-save-quote-button-and-also-from-a-dedicated-quotes-page-the-quotes-page-displays-all-saved-quotes-in-an-aesthetic-card-grid-layout-with-options-to-delete-individual-quotes",
+      "title": "Implement a Favourite Quotes section where users can save and manage their favorite literary quotes. Each quote entry has the quote text, the book/source title, and the author. Quotes must be addable from within a post detail view via a 'Save Quote' button, and also from a dedicated Quotes page. The Quotes page displays all saved quotes in an aesthetic card grid layout with options to delete individual quotes.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-allow-users-to-edit-and-delete-their-own-review-posts-journal-posts-attached-images-and-attached-videos-editing-opens-the-same-creation-form-pre-filled-with-existing-data-deletion-must-show-a-confirmation-prompt-before-permanently-removing-the-content-only-the-post-owner-should-be-able-to-edit-or-delete-their-content",
+      "title": "Allow users to edit and delete their own review posts, journal posts, attached images, and attached videos. Editing opens the same creation form pre-filled with existing data. Deletion must show a confirmation prompt before permanently removing the content. Only the post owner should be able to edit or delete their content.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-design-and-generate-a-hero-logo-image-for-the-ink-insights-brand-an-elegant-feather-quill-pen-dipped-in-an-inkwell-surrounded-by-soft-pink-rose-petals-and-delicate-sparkles-on-a-transparent-or-warm-cream-background-in-a-painterly-illustration-style",
+      "title": "Design and generate a hero logo image for the 'Ink & Insights' brand: an elegant feather quill pen dipped in an inkwell, surrounded by soft pink rose petals and delicate sparkles, on a transparent or warm cream background, in a painterly illustration style.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-fix-audio-and-video-upload-and-playback-in-post-creation-and-detail-views-ensure-that-background-music-tracks-and-video-attachments-uploaded-via-mediauploadsection-are-correctly-stored-as-binary-data-in-the-backend-retrieved-and-played-back-through-musicplayer-and-videoplayer-components-on-the-postdetailpage-playback-controls-play-pause-seek-mute-must-function-correctly-for-both-audio-and-video-content",
+      "title": "Fix audio and video upload and playback in post creation and detail views. Ensure that background music tracks and video attachments uploaded via MediaUploadSection are correctly stored as binary data in the backend, retrieved, and played back through MusicPlayer and VideoPlayer components on the PostDetailPage. Playback controls (play/pause, seek, mute) must function correctly for both audio and video content.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-fix-the-save-and-update-functionality-for-review-and-journal-posts-ensure-that-creating-a-new-post-via-createreviewpage-or-createjournalpage-correctly-calls-the-backend-createpost-mutation-and-persists-all-fields-title-author-genre-rating-body-media-ensure-that-editing-an-existing-post-via-editpostpage-correctly-calls-the-updatepost-mutation-and-persists-all-changes-after-a-successful-save-or-update-the-user-must-be-redirected-to-the-post-detail-view-and-the-feed-must-reflect-the-updated-content",
+      "title": "Fix the save and update functionality for review and journal posts. Ensure that creating a new post via CreateReviewPage or CreateJournalPage correctly calls the backend createPost mutation and persists all fields (title, author, genre, rating, body, media). Ensure that editing an existing post via EditPostPage correctly calls the updatePost mutation and persists all changes. After a successful save or update, the user must be redirected to the post detail view and the feed must reflect the updated content.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-fix-the-search-bar-in-the-main-feed-postfeed-component-so-that-typing-in-the-searchbar-component-filters-visible-posts-in-real-time-across-post-title-author-name-and-body-text-the-search-must-be-case-insensitive-and-work-in-combination-with-the-active-genre-filter-chips-and-tab-filters-all-reviews-journals",
+      "title": "Fix the search bar in the main feed (PostFeed component) so that typing in the SearchBar component filters visible posts in real time across post title, author name, and body text. The search must be case-insensitive and work in combination with the active genre filter chips and tab filters (All / Reviews / Journals).",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Aesthetic pinkish UI theme",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Book review posts with book name, author, and 1-5 star rating",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Journal posts with subsections: start/end date, author, theme, main characters, reader's POV",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Unlimited-word posts with rich text formatting (designs, multiple colors)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Multiple image, video, and background music support per post",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Genres filter and search bar",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Favorite quotes section",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Clickable posts, images, and videos to open full view in single click",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Editable and deletable reviews, journals, images, and videos",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "User profile with bio, welcome message, and changeable profile picture",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-11",
+      "summary": "Google login authentication",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Ink & Insights",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

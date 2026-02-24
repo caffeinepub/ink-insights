@@ -1,0 +1,103 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-24T15:24:40.452Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 3,
+    "implemented": 3,
+    "items": [
+      {
+        "id": "REQ-11",
+        "summary": "Fix audio and video upload and playback in post creation and detail views. Ensure that background music tracks and video attachments uploaded via MediaUploadSection are correctly stored as binary data in the backend, retrieved, and played back through MusicPlayer and VideoPlayer components on the PostDetailPage. Playback controls (play/pause, seek, mute) must function correctly for both audio and video content.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/MediaUploadSection.tsx",
+          "frontend/src/pages/CreateReviewPage.tsx",
+          "frontend/src/pages/CreateJournalPage.tsx",
+          "frontend/src/pages/EditPostPage.tsx",
+          "frontend/src/pages/PostDetailPage.tsx",
+          "frontend/src/components/MusicPlayer.tsx",
+          "frontend/src/components/VideoPlayer.tsx",
+          "frontend/src/hooks/useQueries.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/MediaUploadSection.tsx",
+          "frontend/src/pages/CreateReviewPage.tsx",
+          "frontend/src/pages/CreateJournalPage.tsx",
+          "frontend/src/pages/EditPostPage.tsx",
+          "frontend/src/pages/PostDetailPage.tsx",
+          "frontend/src/components/MusicPlayer.tsx",
+          "frontend/src/hooks/useQueries.ts"
+        ]
+      },
+      {
+        "id": "REQ-12",
+        "summary": "Fix the save and update functionality for review and journal posts. Ensure that creating a new post via CreateReviewPage or CreateJournalPage correctly calls the backend createPost mutation and persists all fields (title, author, genre, rating, body, media). Ensure that editing an existing post via EditPostPage correctly calls the updatePost mutation and persists all changes. After a successful save or update, the user must be redirected to the post detail view and the feed must reflect the updated content.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/CreateReviewPage.tsx",
+          "frontend/src/pages/CreateJournalPage.tsx",
+          "frontend/src/pages/EditPostPage.tsx",
+          "frontend/src/hooks/useQueries.ts",
+          "frontend/src/components/PostFeed.tsx",
+          "frontend/src/pages/PostDetailPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/CreateReviewPage.tsx",
+          "frontend/src/pages/CreateJournalPage.tsx",
+          "frontend/src/pages/EditPostPage.tsx",
+          "frontend/src/hooks/useQueries.ts",
+          "frontend/src/components/PostFeed.tsx",
+          "frontend/src/pages/PostDetailPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-13",
+        "summary": "Fix the search bar in the main feed (PostFeed component) so that typing in the SearchBar component filters visible posts in real time across post title, author name, and body text. The search must be case-insensitive and work in combination with the active genre filter chips and tab filters (All / Reviews / Journals).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/PostFeed.tsx",
+          "frontend/src/components/SearchBar.tsx",
+          "frontend/src/hooks/useQueries.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/PostFeed.tsx",
+          "frontend/src/hooks/useQueries.ts"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/main.mo",
+    "backend/migration.mo",
+    "build-request.json",
+    "build-template/README.md",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/src/backend.d.ts",
+    "frontend/src/backend.ts",
+    "frontend/src/components/MediaUploadSection.tsx",
+    "frontend/src/components/MusicPlayer.tsx",
+    "frontend/src/components/NavigationBar.tsx",
+    "frontend/src/components/PostCard.tsx",
+    "frontend/src/components/PostFeed.tsx",
+    "frontend/src/components/ProfileSetupModal.tsx",
+    "frontend/src/declarations/backend.did.d.ts",
+    "frontend/src/declarations/backend.did.js",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/pages/CreateJournalPage.tsx",
+    "frontend/src/pages/CreateReviewPage.tsx",
+    "frontend/src/pages/EditPostPage.tsx",
+    "frontend/src/pages/PostDetailPage.tsx",
+    "frontend/src/pages/ProfilePage.tsx",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

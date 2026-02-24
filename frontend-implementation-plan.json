@@ -1,0 +1,136 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Fix audio/video playback, post save/update, and search bar functionality",
+  "requirements": [
+    {
+      "id": "REQ-11",
+      "summary": "Fix audio and video upload and playback in post creation and detail views",
+      "acceptanceCriteria": [
+        "User can upload an audio file (MP3/OGG/WAV) as a background music track when creating or editing a review or journal post",
+        "User can upload one or more video files when creating or editing a post",
+        "Uploaded audio plays back correctly via MusicPlayer on the PostDetailPage with working play/pause, seek, and mute controls",
+        "Uploaded video plays back correctly via VideoPlayer overlay on the PostDetailPage",
+        "Audio and video data is correctly persisted in the backend and retrieved without corruption",
+        "No console errors related to audio/video MIME types or data URL encoding"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/MediaUploadSection.tsx",
+          "operation": "modify",
+          "description": "Fix media file conversion to properly handle audio (MP3/OGG/WAV) and video files. Ensure File objects are correctly converted to Uint8Array and wrapped in ExternalBlob using ExternalBlob.fromBytes(). Verify the component's usage instructions for the blob-storage component before implementing. Add proper MIME type validation for audio and video formats. Ensure media array state correctly stores RichMedia objects with proper type discrimination (music vs video vs image)."
+        },
+        {
+          "path": "frontend/src/pages/CreateReviewPage.tsx",
+          "operation": "modify",
+          "description": "Fix the createPost mutation call to properly include media array with correctly formatted RichMedia objects. Ensure audio files uploaded via MediaUploadSection are correctly passed to the backend with type: { __kind__: 'music' } and video files with type: { __kind__: 'video' }. Add error handling for upload failures and success toast notification. Implement proper redirect to the post detail page after successful creation using the returned postId."
+        },
+        {
+          "path": "frontend/src/pages/CreateJournalPage.tsx",
+          "operation": "modify",
+          "description": "Fix the createPost mutation call to properly include media array with correctly formatted RichMedia objects. Ensure audio and video files from MediaUploadSection are correctly passed to the backend with appropriate type discrimination. Add error handling and success toast notification. Implement proper redirect to post detail page after successful creation."
+        },
+        {
+          "path": "frontend/src/pages/EditPostPage.tsx",
+          "operation": "modify",
+          "description": "Fix the updatePost mutation call to properly handle media array updates. Ensure existing media is preserved and new media uploads are correctly formatted as RichMedia objects. Add error handling that preserves form data on failure. Implement success toast notification and proper redirect to post detail page after successful update. Invalidate React Query cache for the updated post and the posts list."
+        },
+        {
+          "path": "frontend/src/pages/PostDetailPage.tsx",
+          "operation": "modify",
+          "description": "Fix audio and video playback by ensuring RichMedia objects from the backend are correctly processed. For audio media, ensure the ExternalBlob is converted to a playable URL using getDirectURL() and passed to the MusicPlayer component with proper controls. For video media, ensure the VideoPlayer overlay receives a valid video source URL. Add proper error handling for media that fails to load. Verify media type discrimination (music vs video) works correctly with the type.__kind__ property."
+        },
+        {
+          "path": "frontend/src/components/MusicPlayer.tsx",
+          "operation": "modify",
+          "description": "Fix audio playback by ensuring the component correctly receives and plays audio URLs from ExternalBlob.getDirectURL(). Verify all playback controls (play/pause, seek, mute, duration display) function correctly. Add error handling for audio loading failures and display appropriate error states. Ensure the audio element's src attribute is properly set and the component re-renders when the source changes."
+        },
+        {
+          "path": "frontend/src/components/VideoPlayer.tsx",
+          "operation": "modify",
+          "description": "Fix video playback by ensuring the component correctly receives and plays video URLs from ExternalBlob.getDirectURL(). Verify auto-play functionality works. Add error handling for video loading failures. Ensure the video element's src attribute is properly set and controls are accessible."
+        },
+        {
+          "path": "frontend/src/hooks/useQueries.ts",
+          "operation": "modify",
+          "description": "Fix the useCreatePost and useUpdatePost mutation hooks to properly handle RichMedia arrays in the mutation payload. Ensure the mutations correctly call actor.createPost() and actor.updatePost() with all required parameters including the media array. Add proper React Query cache invalidation after successful mutations to update the posts feed and detail views. Add error handling that returns detailed error messages to the calling components."
+        }
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "summary": "Fix the save and update functionality for review and journal posts",
+      "acceptanceCriteria": [
+        "Submitting the CreateReviewPage form creates a new post and the post appears in the main feed",
+        "Submitting the CreateJournalPage form creates a new journal entry and the post appears in the main feed",
+        "Submitting the EditPostPage form updates the existing post with all changed fields",
+        "User is redirected to the post detail page after a successful create or update",
+        "A success toast notification is shown after saving or updating",
+        "An error toast is shown if the save/update fails, without losing form data",
+        "The React Query cache is invalidated so the feed and detail view reflect the latest content immediately"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/CreateReviewPage.tsx",
+          "operation": "modify",
+          "description": "Fix form submission to correctly call the createPost mutation with all required fields (postType, genre, rating, title, richText, coverImage, media). Ensure the mutation hook properly awaits the backend response and receives the new postId. Add react-hot-toast notifications for success and error cases. Implement navigation to the post detail page using the returned postId after successful creation. Add form validation to prevent submission with missing required fields."
+        },
+        {
+          "path": "frontend/src/pages/CreateJournalPage.tsx",
+          "operation": "modify",
+          "description": "Fix form submission to correctly call the createPost mutation with postType set to 'journal' and all collected fields properly formatted (including richText constructed from the journal-specific fields). Ensure the mutation returns the new postId. Add toast notifications for success/error. Implement navigation to the post detail page after successful creation. Add form validation."
+        },
+        {
+          "path": "frontend/src/pages/EditPostPage.tsx",
+          "operation": "modify",
+          "description": "Fix form submission to correctly call the updatePost mutation with the postId and all changed fields. Ensure the mutation properly updates the backend without losing any unchanged data. Add error handling that displays a toast notification and preserves the current form state so users can retry. Add success toast and navigate to the updated post's detail page. Ensure React Query cache is invalidated for both the individual post and the posts list."
+        },
+        {
+          "path": "frontend/src/hooks/useQueries.ts",
+          "operation": "modify",
+          "description": "Fix the useCreatePost mutation to properly call actor.createPost() with all parameters in the correct order and return the postId. Fix the useUpdatePost mutation to properly call actor.updatePost() with the postId and all updated fields. Add onSuccess callbacks that invalidate the relevant query keys (['posts'], ['post', postId]) to ensure the feed and detail views refresh. Add proper error handling that captures and returns backend error messages."
+        },
+        {
+          "path": "frontend/src/components/PostFeed.tsx",
+          "operation": "modify",
+          "description": "Ensure the component uses React Query's refetchOnMount or staleTime settings so that newly created or updated posts appear immediately in the feed after cache invalidation. Verify that the posts query key matches the key invalidated by the create/update mutations. Add proper loading and error states."
+        },
+        {
+          "path": "frontend/src/pages/PostDetailPage.tsx",
+          "operation": "modify",
+          "description": "Ensure the post detail query is properly invalidated and refetched after an update. Verify the query key matches the key used in the update mutation's invalidation. Add proper loading and error states when fetching the post data."
+        }
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "summary": "Fix the search bar in the main feed so it filters posts in real time across title, author, and body text",
+      "acceptanceCriteria": [
+        "Typing a query into the search bar immediately filters the displayed post cards without a page reload",
+        "Search matches against post title, author name, and body text (case-insensitive)",
+        "Search results update in real time as the user types each character",
+        "Clearing the search input (via the X button or backspace) restores the full filtered list",
+        "Search filter combines correctly with the active genre chip filter (both filters apply simultaneously)",
+        "Search filter combines correctly with the active tab filter (All / Reviews / Journals)",
+        "A 'No results found' empty state is shown when the search query yields no matches"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/PostFeed.tsx",
+          "operation": "modify",
+          "description": "Implement real-time client-side search filtering that applies to the fetched posts array. Add a searchQuery state variable controlled by the SearchBar component's onChange callback. Implement a filter function that checks if the searchQuery (lowercased) matches any of: post.title (lowercased), post.author's display name (fetch from user profiles and lowercase), or post.richText (lowercased, stripped of HTML tags). Ensure the search filter is applied after the tab filter (All/Reviews/Journals) and the genre chip filter, so all three filters work in combination. Update the displayed posts to show only those matching all active filters. Add a 'No results found' empty state message when the filtered posts array is empty and a search query or genre filter is active."
+        },
+        {
+          "path": "frontend/src/components/SearchBar.tsx",
+          "operation": "modify",
+          "description": "Ensure the SearchBar component correctly manages its internal value state and calls the onChange callback prop with the current search query on every input change. Verify the clear (X) button correctly resets the input value to an empty string and triggers the onChange callback with an empty string to restore the full list. Add debouncing if needed to optimize performance, but ensure the user experience feels real-time (debounce delay should be minimal, e.g., 150ms)."
+        },
+        {
+          "path": "frontend/src/hooks/useQueries.ts",
+          "operation": "modify",
+          "description": "If author display names are not already included in the fetched post data, add a query hook or enhance the existing posts query to fetch user profiles for post authors so that the search filter can match against author names. Ensure the posts query returns an array of posts with sufficient metadata (title, richText, author Principal) to support the search functionality. Consider caching user profile data to avoid redundant fetches."
+        }
+      ]
+    }
+  ]
+}

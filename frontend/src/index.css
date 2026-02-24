@@ -1,0 +1,230 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Lato:wght@300;400;700&family=Dancing+Script:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* Pink/Rose/Cream palette */
+    --background: 0.97 0.012 15;
+    --foreground: 0.22 0.03 20;
+
+    --card: 0.99 0.008 10;
+    --card-foreground: 0.22 0.03 20;
+
+    --popover: 0.99 0.008 10;
+    --popover-foreground: 0.22 0.03 20;
+
+    --primary: 0.58 0.16 10;
+    --primary-foreground: 0.99 0.005 10;
+
+    --secondary: 0.94 0.025 15;
+    --secondary-foreground: 0.35 0.06 15;
+
+    --muted: 0.93 0.018 12;
+    --muted-foreground: 0.52 0.04 18;
+
+    --accent: 0.88 0.055 20;
+    --accent-foreground: 0.28 0.06 15;
+
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.99 0.005 10;
+
+    --border: 0.88 0.03 15;
+    --input: 0.90 0.025 12;
+    --ring: 0.65 0.14 10;
+
+    --chart-1: 0.65 0.18 10;
+    --chart-2: 0.72 0.12 30;
+    --chart-3: 0.60 0.10 200;
+    --chart-4: 0.78 0.14 50;
+    --chart-5: 0.55 0.16 340;
+
+    --sidebar: 0.96 0.015 12;
+    --sidebar-foreground: 0.22 0.03 20;
+    --sidebar-primary: 0.58 0.16 10;
+    --sidebar-primary-foreground: 0.99 0.005 10;
+    --sidebar-accent: 0.91 0.03 15;
+    --sidebar-accent-foreground: 0.28 0.06 15;
+    --sidebar-border: 0.88 0.03 15;
+    --sidebar-ring: 0.65 0.14 10;
+  }
+
+  .dark {
+    --background: 0.14 0.025 20;
+    --foreground: 0.95 0.015 12;
+
+    --card: 0.18 0.03 18;
+    --card-foreground: 0.95 0.015 12;
+
+    --popover: 0.20 0.03 18;
+    --popover-foreground: 0.95 0.015 12;
+
+    --primary: 0.72 0.14 10;
+    --primary-foreground: 0.14 0.025 20;
+
+    --secondary: 0.24 0.04 18;
+    --secondary-foreground: 0.90 0.015 12;
+
+    --muted: 0.24 0.04 18;
+    --muted-foreground: 0.65 0.04 18;
+
+    --accent: 0.30 0.06 15;
+    --accent-foreground: 0.90 0.015 12;
+
+    --destructive: 0.65 0.22 22;
+    --destructive-foreground: 0.95 0.015 12;
+
+    --border: 1 0 0 / 12%;
+    --input: 1 0 0 / 15%;
+    --ring: 0.72 0.14 10;
+
+    --sidebar: 0.18 0.03 18;
+    --sidebar-foreground: 0.95 0.015 12;
+    --sidebar-primary: 0.72 0.14 10;
+    --sidebar-primary-foreground: 0.14 0.025 20;
+    --sidebar-accent: 0.24 0.04 18;
+    --sidebar-accent-foreground: 0.90 0.015 12;
+    --sidebar-border: 1 0 0 / 12%;
+    --sidebar-ring: 0.72 0.14 10;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Lato', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Cormorant Garamond', serif;
+  }
+}
+
+@layer components {
+  .font-serif {
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  .font-script {
+    font-family: 'Dancing Script', cursive;
+  }
+
+  .ink-card {
+    @apply bg-card rounded-2xl shadow-sm border border-border transition-all duration-300;
+  }
+
+  .ink-card:hover {
+    @apply shadow-md;
+    transform: translateY(-2px);
+  }
+
+  .ink-btn-primary {
+    @apply bg-primary text-primary-foreground rounded-full px-6 py-2.5 font-medium transition-all duration-200 hover:opacity-90 active:scale-95;
+  }
+
+  /* Use direct CSS for opacity-modified color tokens — @apply does not support /opacity modifiers on CSS-variable colors */
+  .ink-btn-ghost {
+    @apply rounded-full px-4 py-2 transition-all duration-200;
+    color: oklch(var(--foreground) / 0.7);
+  }
+
+  .ink-btn-ghost:hover {
+    color: oklch(var(--foreground));
+    background-color: oklch(var(--accent));
+  }
+
+  .genre-chip {
+    @apply px-3 py-1 rounded-full text-sm font-medium border transition-all duration-200 cursor-pointer;
+  }
+
+  .genre-chip-inactive {
+    @apply border-border bg-card text-muted-foreground;
+  }
+
+  .genre-chip-inactive:hover {
+    color: oklch(var(--primary));
+  }
+
+  .genre-chip-active {
+    @apply border-primary bg-primary text-primary-foreground;
+  }
+}
+
+/* Quill editor pink theme overrides — using direct CSS, not @apply, to avoid opacity modifier issues */
+.ql-toolbar.ql-snow {
+  border-color: oklch(var(--border)) !important;
+  border-radius: 0.75rem 0.75rem 0 0 !important;
+  background: oklch(var(--secondary)) !important;
+  font-family: 'Lato', sans-serif !important;
+}
+
+.ql-container.ql-snow {
+  border-color: oklch(var(--border)) !important;
+  border-radius: 0 0 0.75rem 0.75rem !important;
+  font-family: 'Lato', sans-serif !important;
+  font-size: 1rem !important;
+  min-height: 200px;
+}
+
+.ql-editor {
+  min-height: 200px;
+  color: oklch(var(--foreground)) !important;
+}
+
+.ql-editor.ql-blank::before {
+  color: oklch(var(--muted-foreground)) !important;
+  font-style: italic;
+}
+
+.ql-snow .ql-stroke {
+  stroke: oklch(var(--foreground)) !important;
+}
+
+.ql-snow .ql-fill {
+  fill: oklch(var(--foreground)) !important;
+}
+
+.ql-snow .ql-picker {
+  color: oklch(var(--foreground)) !important;
+}
+
+.ql-snow .ql-picker-options {
+  background: oklch(var(--popover)) !important;
+  border-color: oklch(var(--border)) !important;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: oklch(var(--secondary));
+}
+
+::-webkit-scrollbar-thumb {
+  background: oklch(var(--primary) / 0.4);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: oklch(var(--primary) / 0.6);
+}
+
+/* Smooth transitions */
+* {
+  transition-property: color, background-color, border-color, box-shadow, opacity, transform;
+  transition-duration: 200ms;
+  transition-timing-function: ease;
+}
+
+.no-transition {
+  transition: none !important;
+}
